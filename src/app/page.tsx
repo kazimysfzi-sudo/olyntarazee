@@ -94,12 +94,16 @@ export default function Home() {
 
         <div className="mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-4 border-t border-white/10 pt-8">
           <div>
-            <p className="text-2xl font-bold text-cyan-300">Ã¢Ë†Å¾</p>
+            <p className="text-2xl font-bold text-cyan-300">&infin;</p>
             <p className="mt-2 text-xs tracking-wider text-slate-500">POSSIBILITIES</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-cyan-300">01</p>
             <p className="mt-2 text-xs tracking-wider text-slate-500">YOUR JOURNEY</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-cyan-300">05</p>
+            <p className="mt-2 text-xs tracking-wider text-slate-500">QUEST WORLDS</p>
           </div>
         </div>
       </section>
@@ -176,7 +180,7 @@ export default function Home() {
           BEYOND ORDINARY.
         </p>
         <p className="mt-8 text-xs text-slate-600">
-          ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© 2026 OLYNTARA. The journey starts here.
+          &copy; 2026 OLYNTARA. The journey starts here.
         </p>
       </section>
     </main>

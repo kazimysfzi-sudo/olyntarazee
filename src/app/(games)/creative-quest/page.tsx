@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import DailyChallenge from "@/components/DailyChallenge";
 
 const wordBank = ["STAR", "TEAR", "TEARS", "RATE", "EAST", "EARS", "SEAT", "ART", "EAT", "TEA", "REST"];
 
@@ -126,6 +127,8 @@ export default function CreativeQuestPage() {
 
   return (
     <main className="min-h-screen bg-[#080D18] px-5 py-8 text-[#F4F7FB]">
+      <DailyChallenge category="creative-quest" />
+
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm text-cyan-300 hover:text-white">
           Back to OLYNTARA
@@ -304,7 +307,3 @@ export default function CreativeQuestPage() {
     </main>
   );
 }
-
-
-
-

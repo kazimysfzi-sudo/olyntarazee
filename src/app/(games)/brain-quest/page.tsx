@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import DailyChallenge from "@/components/DailyChallenge";
 
 const questions = [
   {
@@ -175,6 +176,8 @@ export default function BrainQuestPage() {
 
   return (
     <main className="min-h-screen bg-[#080D18] px-5 py-8 text-[#F4F7FB]">
+      <DailyChallenge category="brain-quest" />
+
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm text-cyan-300 hover:text-white">
           Back to OLYNTARA

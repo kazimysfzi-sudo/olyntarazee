@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,7 @@ export default function SignupPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [country, setCountry] = useState("PK");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -16,12 +17,17 @@ export default function SignupPage() {
     setLoading(true);
     setMessage("");
 
+    const timezone =
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Karachi";
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: {
           username: username.trim(),
+          country_code: country,
+          user_timezone: timezone,
         },
       },
     });
@@ -63,9 +69,32 @@ export default function SignupPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="YourUsername"
-              title="Use 3–20 letters, numbers or underscores."
+              title="Use 3-20 letters, numbers or underscores."
               className="w-full rounded-xl border border-white/10 bg-[#080D18] px-4 py-3 outline-none focus:border-cyan-300"
             />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm text-slate-300">Country</label>
+            <select
+              required
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              className="w-full rounded-xl border border-white/10 bg-[#080D18] px-4 py-3 text-white outline-none focus:border-cyan-300"
+            >
+              <option value="PK">Pakistan</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+              <option value="IN">India</option>
+              <option value="AE">United Arab Emirates</option>
+              <option value="SA">Saudi Arabia</option>
+              <option value="TR">Türkiye</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="OTHER">Other country</option>
+            </select>
           </div>
 
           <div>
@@ -118,4 +147,3 @@ export default function SignupPage() {
     </main>
   );
 }
-
