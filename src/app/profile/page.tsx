@@ -48,6 +48,10 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [questProgress, setQuestProgress] = useState({
+    brain: 0, knowledge: 0, journeyStage: 0,
+    journeyCompleted: false, creativeLocal: 0,
+  });
 
   useEffect(() => {
     async function loadProfile() {
@@ -76,6 +80,25 @@ export default function ProfilePage() {
       setUsername(savedUsername);
       setTotalXp(data?.total_xp ?? 0);
       setIsEditing(!savedUsername);
+
+      const [brain, knowledge, journey] = await Promise.all([
+        supabase.from("brain_quest_attempts").select("*", { count: "exact", head: true }).eq("user_id", user.id),
+        supabase.from("knowledge_quest_attempts").select("*", { count: "exact", head: true }).eq("user_id", user.id),
+        supabase.from("quest_journey_progress").select("current_stage, completed").eq("user_id", user.id).maybeSingle(),
+      ]);
+
+      const creativeLocal = ["words", "story", "ideas"].filter(
+        activity => localStorage.getItem(`olyntara-creative-${activity}`) === "true"
+      ).length;
+
+      setQuestProgress({
+        brain: brain.count ?? 0,
+        knowledge: knowledge.count ?? 0,
+        journeyStage: journey.data?.current_stage ?? 0,
+        journeyCompleted: journey.data?.completed ?? false,
+        creativeLocal,
+      });
+
       setLoading(false);
     }
 
@@ -202,6 +225,36 @@ export default function ProfilePage() {
                 ? "Level 10"
                 : `Level ${levelInfo.level + 1}`}
             </span>
+          </div>
+        </section>
+
+        <section className="mt-5 rounded-2xl border border-white/10 bg-[#101A2C] p-6">
+          <h2 className="text-xl font-bold">Quest Progress</h2>
+          <p className="mt-1 text-sm text-slate-400">Your progress across the OLYNTARA worlds</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              { name: "Brain Quest", value: questProgress.brain, detail: "Recorded attempts" },
+              { name: "Knowledge Quest", value: questProgress.knowledge, detail: "Recorded attempts" },
+              { name: "Creative Quest", value: questProgress.creativeLocal, detail: "Saved on this device" },
+              { name: "Quest Journey", value: questProgress.journeyCompleted ? "Completed" : `${questProgress.journeyStage}/5`, detail: "Journey stages" },
+            ].map(quest => (
+              <div key={quest.name} className="rounded-xl border border-white/10 bg-[#080D18] p-5">
+                <p className="font-semibold">{quest.name}</p>
+                <p className="mt-3 text-2xl font-black text-cyan-300">{quest.value}</p>
+                <p className="mt-1 text-xs text-slate-400">{quest.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <h3 className="font-bold">Achievements</h3>
+            <p className="mt-2 text-sm text-slate-400">
+              {[
+                questProgress.brain > 0,
+                questProgress.knowledge > 0,
+                questProgress.creativeLocal > 0,
+                questProgress.journeyCompleted,
+              ].filter(Boolean).length} quest categories explored
+            </p>
           </div>
         </section>
 
