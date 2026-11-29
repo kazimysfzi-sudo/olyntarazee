@@ -176,9 +176,12 @@ export default function Home() {
         <p className="text-2xl font-black tracking-[0.2em]">
           OLYN<span className="text-cyan-400">TARA</span>
         </p>
+        <div className="mx-auto mt-6 max-w-xl"><h3 className="font-bold text-white">ABOUT OLYNTARA</h3><p className="mt-3 text-sm leading-7 text-slate-400">OLYNTARA is a world of interactive experiences where entertainment, learning and skill development come together. Explore challenges, test your abilities and discover what you can achieve.</p></div>
         <p className="mt-3 text-xs tracking-[0.35em] text-slate-500">
           BEYOND ORDINARY.
         </p>
+        <div className="mt-10"><h3 className="text-lg font-bold text-white">CUSTOMER SUPPORT</h3><p className="mt-3 text-sm text-slate-400">Need help or have a suggestion? Contact our support team.</p><a className="mt-4 inline-block text-cyan-300" href="mailto:olyntaraoffical@gmail.com">olyntaraoffical@gmail.com →</a></div>
+        <div className="mx-auto mt-12 max-w-2xl text-left"><h3 className="text-center text-lg font-bold text-white">FREQUENTLY ASKED QUESTIONS</h3><details className="mt-5 border-b border-white/10 py-4"><summary className="cursor-pointer font-semibold text-slate-200">What is OLYNTARA?</summary><p className="mt-3 text-sm leading-7 text-slate-400">OLYNTARA is an interactive platform combining entertainment, learning and skill-based challenges.</p></details><details className="border-b border-white/10 py-4"><summary className="cursor-pointer font-semibold text-slate-200">What can I do on OLYNTARA?</summary><p className="mt-3 text-sm leading-7 text-slate-400">You can explore different quest worlds, solve challenges, test your knowledge and develop creative and practical skills.</p></details><details className="border-b border-white/10 py-4"><summary className="cursor-pointer font-semibold text-slate-200">How do I get started?</summary><p className="mt-3 text-sm leading-7 text-slate-400">Explore the available quests and create an account to get started with your OLYNTARA journey.</p></details><details className="border-b border-white/10 py-4"><summary className="cursor-pointer font-semibold text-slate-200">How can I contact OLYNTARA?</summary><p className="mt-3 text-sm leading-7 text-slate-400">You can reach our support team using the customer support email above.</p></details></div>
         <p className="mt-8 text-xs text-slate-600">
           &copy; 2026 OLYNTARA. The journey starts here.
         </p>
@@ -186,4 +189,6 @@ export default function Home() {
     </main>
   );
 }
+
+
 
